@@ -3,12 +3,82 @@
     <title>FlexMeasures</title>
     <link href="https://flexmeasures.io/feed.xml" rel="self" />
     <link href="https://flexmeasures.io" />
-    <updated>2026-11-05T20:48:07+01:00</updated>
+    <updated>2026-12-18T15:18:54+01:00</updated>
     <author>
         <name>SeitaBV</name>
     </author>
     <id>https://flexmeasures.io</id>
 
+    <entry>
+        <title>v1.2.0: Easier access to power-user features</title>
+        <author>
+            <name>Nicolas Höning</name>
+        </author>
+        <link href="https://flexmeasures.io/v120-easier-access-to-power-user-features/"/>
+        <id>https://flexmeasures.io/v120-easier-access-to-power-user-features/</id>
+        <media:content url="https://flexmeasures.io/media/posts/70/timur-seyfelmlyukov-wqo8rwUefCs-unsplash.jpg" medium="image" />
+            <category term="FlexMeasures Blog"/>
+
+        <updated>2026-12-18T11:49:24+01:00</updated>
+            <summary type="html">
+                <![CDATA[
+                        <img src="https://flexmeasures.io/media/posts/70/timur-seyfelmlyukov-wqo8rwUefCs-unsplash.jpg" alt="Beach buggies" />
+                    Version v1.2.0 of FlexMeasures has 95 PRs and one overarching theme: making power-user features easy to use. Five features stand&hellip;
+                ]]>
+            </summary>
+        <content type="html">
+            <![CDATA[
+                    <p><img src="https://flexmeasures.io/media/posts/70/timur-seyfelmlyukov-wqo8rwUefCs-unsplash.jpg" class="type:primaryImage" alt="Beach buggies" /></p>
+                <p>Version v1.2.0 of FlexMeasures has 95 PRs and one overarching theme: making power-user features easy to use.
+Five features stand out: Reports start from templates in the UI instead of empty config files, schedules can be run from a dialogue that assembles everything for you, and automations have become more usable: they can be inspected better in the UI, they wait for dependent runs, and when they fail, the right people hear about it. The playback button on graphs got a major upgrade, and API users can now use refresh tokens.</p><p><a href="https://flexmeasures.readthedocs.io/latest/changelog.html#v1-2-0-december-18-2026">See the changelog</a> for a complete list of improvements. Here, we cannot talk about everything that happened. We focus on reporting and scheduling made easy, and on what grew under the automations hood.
+Honorable mentions:</p><ol>
+<li>Which devices give way when not all state-of-charge constraints can be met: set a priority per device and a breach price per priority. For instance, an unavoidable charging shortfall lands on one EV instead of being spread over the fleet (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2898">PR #2898</a>)</li>
+<li>Draft sensor values (e.g. a day of SoC limits) right over the chart, preview them, repeat them daily or on workdays, then save (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2712">PR #2712</a>, <a href="https://github.com/FlexMeasures/flexmeasures/pull/2707">PR #2707</a>)</li>
+<li>Re-run failed jobs from the status page, and filter jobs by type (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2880">PR #2880</a>, <a href="https://github.com/FlexMeasures/flexmeasures/pull/2879">PR #2879</a>)</li>
+<li>Plan quotas for multi-tenant setups, with usage and warnings (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2748">PR #2748</a>)</li>
+<li>Consultants can work in their clients’ clients: consultancy access is now transitive (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2974">PR #2974</a>)</li>
+<li>pandas 3 support, and Python 3.13/3.14 (3.10 is no longer supported!) (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2955">PR #2955</a>, <a href="https://github.com/FlexMeasures/flexmeasures/pull/2962">PR #2962</a>)</li>
+<li>Performance: faster schedule preparation on sites with many devices (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2516">PR #2516</a>)</li>
+<li>Last, not least: we fixed several security advisories - thanks to all reporters!</li>
+</ol>
+<h2 id="report-templates">Report templates</h2>
+<p>Writing a report meant writing reporter configuration from nothing: the step that stops people from writing reports at all. v1.2 ships nine prepared report templates, complete except for your sensors (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2300">PR #2300</a>):</p><ul>
+<li>energy costs over the reporting window, from a power or energy sensor and a price sensor</li>
+<li>self-consumption: the share of your production that you consume on-site</li>
+<li>daily energy totals</li>
+<li>a dynamic tariff: the day-ahead price plus energy tax, supplier surcharge and VAT</li>
+<li>aggregating several sensors into one total (subtracting the EV charger is a one-line edit)</li>
+<li>and four templates for cleaning up data: clipping values to a valid range, dropping faulty readings, differencing cumulative meter readings into flow, and regularising irregular readings onto a 15-minute grid</li>
+</ul>
+<p>Fill in the sensors from the CLI (<code>flexmeasures add report --template self-consumption</code>), or right from the <em>New automation</em> form (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2797">PR #2797</a>): pick a template (hovering over it tells you what it does in one sentence), pick its sensors from a search, and press <em>Create</em>. That is a working daily report. Power users still get their JSON, via <em>Edit as JSON instead</em>.</p><figure class="post__image"><img loading="lazy" src="https://flexmeasures.io/media/posts/70/report-template-2.png" alt="New automation form, filled in from a report template" width="500" height="1129" sizes="(min-width: 37.5em) 1600px, 80vw" srcset="https://flexmeasures.io/media/posts/70/responsive/report-template-2-xs.png 384w ,https://flexmeasures.io/media/posts/70/responsive/report-template-2-sm.png 600w ,https://flexmeasures.io/media/posts/70/responsive/report-template-2-md.png 768w ,https://flexmeasures.io/media/posts/70/responsive/report-template-2-lg.png 1200w ,https://flexmeasures.io/media/posts/70/responsive/report-template-2-xl.png 1600w"></figure><p>This also delivers on a promise from the v1.1.0 post: configuration via forms.</p><h2 id="a-scheduling-dialogue">A scheduling dialogue</h2>
+<p>Running a schedule so far meant to use API calls or the CLI. That is fine for scripts, but less so for exploring what FlexMeasures can do for a new site. The context page now has a dialogue that assembles everything a schedule run needs (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2713">PR #2713</a>):</p><ul>
+<li>pick the power sensor to schedule, or follow a link to create one</li>
+<li>pick a price sensor, or create one with demo price data</li>
+<li>set the starting state of charge and the battery capacity</li>
+<li>run it, watch the job’s progress, and save your choices as defaults for next time</li>
+</ul>
+<p>We think this is a big deal for new users. And, honestly, for tinkering.</p><figure class="post__image"><img loading="lazy" src="https://flexmeasures.io/media/posts/70/run-schedule.png" alt="The scheduling dialogue" width="812" height="906" sizes="(min-width: 37.5em) 1600px, 80vw" srcset="https://flexmeasures.io/media/posts/70/responsive/run-schedule-xs.png 384w ,https://flexmeasures.io/media/posts/70/responsive/run-schedule-sm.png 600w ,https://flexmeasures.io/media/posts/70/responsive/run-schedule-md.png 768w ,https://flexmeasures.io/media/posts/70/responsive/run-schedule-lg.png 1200w ,https://flexmeasures.io/media/posts/70/responsive/run-schedule-xl.png 1600w"></figure><h2 id="automations-grow-up">Automations grow up</h2>
+<p>When we introduced automations in v1.1.0, we listed four things to work out next. All four are in this release:</p><ul>
+<li><strong>Monitoring</strong>: <code>flexmeasures monitor automations</code> (run from cron) emails a digest of the runs that failed, got stuck or could not be queued (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2671">PR #2671</a>, <a href="https://github.com/FlexMeasures/flexmeasures/pull/2703">PR #2703</a>). Hosts get the full digest; the admins and consultants looking after a site can get their own, and each automation’s monitoring can be switched off (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2702">PR #2702</a>). Automations can also be flagged <strong>critical</strong>: when a critical run fails for good, a hook that the host implements decides what happens next, paging the engineer on duty for instance (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2856">PR #2856</a>).</li>
+<li><strong>Dependencies</strong>: an automation can wait for the automations whose results it uses, instead of relying on staggered cron strings (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2706">PR #2706</a>). “Retrieve price data, and if that worked, schedule” is now literally how it works, and schedules may differ: an hourly forecast waits for the 15-minute price pull due at the same time. Whole chains can be re-run on demand, and the <em>Automations</em> page draws them.</li>
+<li><strong>Editable automations</strong>: parameters and configuration can be edited after creation, without losing run history (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2779">PR #2779</a>). A wrong sensor is now a one-line fix, not a delete-and-recreate.</li>
+<li><strong>Configuration via forms</strong>: see the report templates above. Automations of types that plugins define can be created from the form, too (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2871">PR #2871</a>).</li>
+</ul>
+<p>Under the same hood: a status field says whether an automation’s runs can start, and why not, say, its run user was deactivated (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2943">PR #2943</a>); an automation can be handed to another user (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2942">PR #2942</a>); and catch-up after an outage is bounded, so a restarted server does not fire off a week of missed runs (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2663">PR #2663</a>).</p><h2 id="smoother-replay">Smoother replay</h2>
+<p>Replaying how data became known, moving belief time across a chart to watch forecasts, schedules and measurements arrive, is a view pretty much unique to FlexMeasures (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2882">PR #2882</a>). It used to step in fixed one-hour jolts. Now a replay clock keeps a steady speed, the ruler glides while the chart redraws, the step is derived from your data’s belief timing, and step and speed are yours to set (hover the play button; <code>n</code> and <code>b</code> step ahead and back, <code>r</code> rewinds, <code>p</code> plays).</p><div class="post__iframe"><iframe loading="lazy" src="https://player.vimeo.com/video/1256457841" width="640" height="360" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+
+
+<h2 id="refresh-tokens">Refresh tokens</h2>
+<p>Until now, API clients had to keep the actual user password around (e.g. on file, in a config db). Now, they can opt in to using refresh tokens (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2849">PR #2849</a>): keep a refresh token instead of a password, exchange it for short-lived access tokens, and receive a replacement refresh token with each exchange. There is expiry, revocation, a per-user family limit, and a grace period for responses lost in transit. Existing access-token authentication is unchanged.</p><p>The FlexMeasures client supports refresh tokens, too (<a href="https://github.com/FlexMeasures/flexmeasures-client/pull/291">flexmeasures-client PR #291</a>).</p><h2 id="what-will-we-do-in-v13">What will we do in v1.3?</h2>
+<ul>
+<li><strong>Reaction rules</strong>: schedules that tell a device how to react locally when reality deviates from the plan, instead of re-planning from scratch. The groundwork is in v1.2 (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2905">PR #2905</a>, <a href="https://github.com/FlexMeasures/flexmeasures/pull/2963">PR #2963</a>); we’ll talk about it once it is done.</li>
+<li>Automations that choose how their failures are retried (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2958">PR #2958</a>).</li>
+<li>And we keep working on the S2 flexibility interface, enabling pairing devices with S2Connect - a step to wards a Plug&amp;Play future :)</li>
+</ul>
+<p>Let us know what matters to you!</p>
+            ]]>
+        </content>
+    </entry>
     <entry>
         <title>v1.1.0: Automations</title>
         <author>
@@ -484,86 +554,6 @@
 <p><span class="break-words
           tvm-parent-container"><span dir="ltr">This work is currently being worked out in the "FleXeD" project with (among others) TNO. The specific motivation for FleXeD is that new neighbourhoods do not get approved unless it can be shown that the connections can collectively stay below a given capacity limit.</span></span></p>
 <p><span style="color: var(--text-primary-color); font-family: var(--editor-font-family); font-size: inherit; font-weight: var(--font-weight-normal);">If you have questions about these presented topics, do make sure to </span><a href="https://flexmeasures.io/get-in-touch/" style="font-family: var(--editor-font-family); font-size: inherit; font-weight: var(--font-weight-normal);">contact us</a><span style="color: var(--text-primary-color); font-family: var(--editor-font-family); font-size: inherit; font-weight: var(--font-weight-normal);">.</span></p>
-            ]]>
-        </content>
-    </entry>
-    <entry>
-        <title>v0.30: Forecasting revamped</title>
-        <author>
-            <name>SeitaBV</name>
-        </author>
-        <link href="https://flexmeasures.io/v030-forecasting-revamped/"/>
-        <id>https://flexmeasures.io/v030-forecasting-revamped/</id>
-        <media:content url="https://flexmeasures.io/media/posts/54/Forecasting.png" medium="image" />
-            <category term="FlexMeasures Blog"/>
-
-        <updated>2025-11-20T20:35:17+01:00</updated>
-            <summary type="html">
-                <![CDATA[
-                        <img src="https://flexmeasures.io/media/posts/54/Forecasting.png" alt="Forecasting in the FlexMeasures UI" />
-                    Version v0.30 of FlexMeasures revamps forecasting - in short, we now support fixed- viewpoint forecasting, which is much better suited&hellip;
-                ]]>
-            </summary>
-        <content type="html">
-            <![CDATA[
-                    <p><img src="https://flexmeasures.io/media/posts/54/Forecasting.png" class="type:primaryImage" alt="Forecasting in the FlexMeasures UI" /></p>
-                <div class="post__inner post__entry">
-<p>Version v0.30 of FlexMeasures revamps forecasting - in short, we now support fixed- viewpoint forecasting, which is much better suited to real-life usage than the previous implementation, and use more modern tooling.</p>
-<p>Three other notable features:</p>
-<ul>
-<li>Expose prior commitments as part of the flex-model (and costs for schedules deviating from them) ― a powerful modeling feature</li>
-<li>Two big improvements in documentation: Flex-config fields and a new tutorial</li>
-<li>Consultants can now see client assets on dashboard ― supporting these kind of users is good for a scaled, multi-tenant platform.</li>
-</ul>
-<p>Plus, as always, a lot of small tweaks have happened! <a href="https://flexmeasures.readthedocs.io/latest/changelog.html#v0-30-0-december-02-2025" target="_blank" rel="noopener noreferrer">See the changelog</a> for a complete list of improvements.</p>
-</div>
-<h2>Fixed view-point forecasting</h2>
-<p>Forecasting is crucial to FlexMeasures' main purpose (which is scheduling). We need to have an idea about energy consumption in the near future, so we can plan it.</p>
-<p>There was a way for doing that in FlexMeasures, but we rewrote that completely.</p>
-<p>The biggest change is that we went from rolling-viewpoint forecasting to fixed-viewpoint forecasting.</p>
-<p>Before, when we made forecasts for some time range (e.g. covering 24 hours), each prediction covered the same relative forecast horizon. So, let's say we made 24 forecasts, and each one had a six-hour horizon - basically this represents a simulation of moving an hour at a time and making one forecast each time, for six hours ahead.</p>
-<p>More realistic for simulations, but also much more usable in real-time scenarios, is to make multiple forecasts each time. So, for one fixed view point (e.g. now), we make several forecasts, maybe even 24, covering each hour of the time period. We'd overwrite each existing forecasts with the most recent (and most likely more accurate forecast).</p>
-<p>Weather forecasts services are already delivered like that - you ask their API for a forecast, and you get 24 hourly forecasts― the best for each hour that are known right now. The forecast for one hour from now will be highly accurate, and the one for 22 hours from now less so. Forecasts always get much more accurate the smaller the forecasting horizon becomes. However, having a forecast with a 22-hour horizon is nice to have for a planning platform like FlexMeasures, much better than having none.</p>
-<p>We also improved on periodic re-training, so even in larger forecasting jobs, covering longer time windows, we can keep accuracy high.</p>
-<p>Also, the forecasts work out-of-the box as historic forecasts (with some in-built support for columns like time of day or day of the week and year), but we made it straightforward to add more regressors - basically sensors where valuable information is stored (like forecasted outdoor temperatures).</p>
-<p>Finally, we updated which underlying models are used. We use an <a href="https://en.wikipedia.org/wiki/LightGBM" target="_blank" rel="noopener noreferrer">LGBM</a> model via <a href="https://unit8co.github.io/darts/" target="_blank" rel="noopener noreferrer">Darts</a>, but it is also easy to use others.</p>
-<p>The new forecasting is now available as CLI command (<code>flexmeasures add forecasts</code>), but we are also building an API endpoint for triggering forecasts.</p>
-<p>Read <a href="https://flexmeasures.readthedocs.io/latest/features/forecasting.html" target="_blank" rel="noopener noreferrer">more in the docs</a>. This work was done in Pull Request <a href="https://github.com/FlexMeasures/flexmeasures/pull/1546" target="_blank" rel="noopener noreferrer">1546</a> (the lower PR ID tells you this has been long cooking), and more are following. </p>
-<h2>Commitments</h2>
-<p>The flex-context in FlexMeasures can include prior commitments. One example of a prior commitment might be how a large consumer buys a profile on the day-ahead market and wants FlexMeasures to compute schedules that stay close to that profile (to avoid imbalance prices).</p>
-<p>Each commitment has a baseline value (which can also be a sensor, i.e. a profile), and can have prices for deviating up- or downwards (which are applied inside the optimization problem to steer the schedule).</p>
-<p>Here is an example to see how it looks like with one commitment:</p>
-<pre class="notranslate"><code class="notranslate">{
-  "flex_context":<br>  {<br>    "commitments":<br>    [<br>      {<br>        "baseline": "400 kW",<br>        "up-price": "304 EUR/MWh",<br>        "down-price": "530 EUR/MWh",<br>      }<br>    ]<br>  }
-}</code></pre>
-<p>So this says we committed to using 400 kW consistently (this could also be a time series, like a sensor or time blocks). And deviating from that has certain costs for the scheduler to take into consideration.</p>
-<p>Actually, prior commitments have been part of the scheduler for some time, and we use them as a generic way to encode capacity limits as soft constraints. Soft constraints do not break the scheduler if they are breached, which returns a zero-schedule (which happens with hard constraints). Also, this allows us to stack several such commitments or constraints into one problem in a generic way.</p>
-<p>So until now commitments basically were some "magic", happening when a user selected a few certain flex-context fields. Now they are also usable for anything one might build.</p>
-<p>Other ideas:</p>
-<ul>
-<li>PPAs (baseline is the agreed consumption or production, prices denote prices if it is not met)</li>
-<li>modeling savings in gas usage (baseline is 0, meaning gas is used to satisfy all heat demand - every deviation is a good thing, as electricity replaced some heat. Upward price models the actual price of gas)  </li>
-<li>Nudging to lower CO₂ intensity (the main objective might remain to optimize electricity prices, but a commitment can model a penalty on CO₂ - either CO₂ taxes explicitly, or an internal weight)</li>
-</ul>
-<p>We still have to support them in the UI, but the principle is there, and can be quite powerful. This work was done in Pull Request <a href="https://github.com/FlexMeasures/flexmeasures/pull/1754" target="_blank" rel="noopener noreferrer">1754</a> and <a href="https://github.com/FlexMeasures/flexmeasures/pull/1793" target="_blank" rel="noopener noreferrer">1793</a>.  </p>
-<h2>Documentation</h2>
-<p>We take documentation seriously, as the key ingredient to building an eco-system around a project. </p>
-<p>We spent considerable effort in improving this, again.</p>
-<p>First, the flex configuration is the key ingredient to building many distinct smart energy services using FlexMeasures. We improved the documentation of each field in flex-context and flex-model, and we made sure this is replicated in 3 places: ReadTheDocs, SwaggerDocs and the UI dialogues where you can set fields.</p>
-<p>Now there is unprecented wealth of customization knowledge at your fingertips. the picture below from SwaggerDocs, I only opened the schema information about the consumption price setting in the flex-context (available in the docs of the schedule-triggering API endpoint):</p>
-<figure class="post__image post__image--center"><img loading="lazy"  src="https://flexmeasures.io/media/posts/54/Screenshot-from-2025-11-30-17-03-32.png" alt="" width="750" height="513" sizes="(min-width: 37.5em) 1600px, 80vw" srcset="https://flexmeasures.io/media/posts/54/responsive/Screenshot-from-2025-11-30-17-03-32-xs.png 384w ,https://flexmeasures.io/media/posts/54/responsive/Screenshot-from-2025-11-30-17-03-32-sm.png 600w ,https://flexmeasures.io/media/posts/54/responsive/Screenshot-from-2025-11-30-17-03-32-md.png 768w ,https://flexmeasures.io/media/posts/54/responsive/Screenshot-from-2025-11-30-17-03-32-lg.png 1200w ,https://flexmeasures.io/media/posts/54/responsive/Screenshot-from-2025-11-30-17-03-32-xl.png 1600w"></figure>
-<p>Second, we added <a href="https://flexmeasures.readthedocs.io/latest/tut/toy-example-multiasset-curtailment.html" target="_blank" rel="noopener noreferrer">a new tutorial</a>: "PV curtailment and Multi-asset scheduling". It explains how to add a new type of flexible asset (curtailable PV), in combination with a battery, as well.</p>
-<p>Here is one of the graphs, as shown in the CLI:</p>
-<figure class="post__image"><img loading="lazy"  src="https://flexmeasures.io/media/posts/54/Screenshot-from-2025-11-30-18-44-22.png" alt="A plot of PV power (uncurtailed) and battery power" width="751" height="463" sizes="(min-width: 37.5em) 1600px, 80vw" srcset="https://flexmeasures.io/media/posts/54/responsive/Screenshot-from-2025-11-30-18-44-22-xs.png 384w ,https://flexmeasures.io/media/posts/54/responsive/Screenshot-from-2025-11-30-18-44-22-sm.png 600w ,https://flexmeasures.io/media/posts/54/responsive/Screenshot-from-2025-11-30-18-44-22-md.png 768w ,https://flexmeasures.io/media/posts/54/responsive/Screenshot-from-2025-11-30-18-44-22-lg.png 1200w ,https://flexmeasures.io/media/posts/54/responsive/Screenshot-from-2025-11-30-18-44-22-xl.png 1600w"></figure>
-<h2>Improved dashboard for consultants and clients</h2>
-<p>We made the dashboard more useful for users who have access to several accounts. This is true for admins but also consultants. Admins saw a list of all possible accounts, consultants saw only their own assets.</p>
-<ul>
-<li>Consultants see their client accounts below the map, and the assets can be filtered by those.</li>
-<li>Admins see only accounts that are not "end-nodes", i.e. clients - only consultants.</li>
-</ul>
-<figure class="post__image post__image--center"><img loading="lazy"  src="https://flexmeasures.io/media/posts/54/consultants-dashboard.png" alt="Better consultant for consultants and admins" width="750" height="292" sizes="(min-width: 37.5em) 1600px, 80vw" srcset="https://flexmeasures.io/media/posts/54/responsive/consultants-dashboard-xs.png 384w ,https://flexmeasures.io/media/posts/54/responsive/consultants-dashboard-sm.png 600w ,https://flexmeasures.io/media/posts/54/responsive/consultants-dashboard-md.png 768w ,https://flexmeasures.io/media/posts/54/responsive/consultants-dashboard-lg.png 1200w ,https://flexmeasures.io/media/posts/54/responsive/consultants-dashboard-xl.png 1600w"></figure>
-<p>This work was done in Pull Request <a href="https://github.com/FlexMeasures/flexmeasures/pull/1763" target="_blank" rel="noopener noreferrer">1763</a>.</p>
-<p> </p>
             ]]>
         </content>
     </entry>
