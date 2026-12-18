@@ -3,7 +3,7 @@
     <title>FlexMeasures</title>
     <link href="https://flexmeasures.io/feed.xml" rel="self" />
     <link href="https://flexmeasures.io" />
-    <updated>2026-12-18T15:18:54+01:00</updated>
+    <updated>2026-12-18T15:25:09+01:00</updated>
     <author>
         <name>SeitaBV</name>
     </author>
@@ -29,9 +29,14 @@
         <content type="html">
             <![CDATA[
                     <p><img src="https://flexmeasures.io/media/posts/70/timur-seyfelmlyukov-wqo8rwUefCs-unsplash.jpg" class="type:primaryImage" alt="Beach buggies" /></p>
-                <p>Version v1.2.0 of FlexMeasures has 95 PRs and one overarching theme: making power-user features easy to use.
-Five features stand out: Reports start from templates in the UI instead of empty config files, schedules can be run from a dialogue that assembles everything for you, and automations have become more usable: they can be inspected better in the UI, they wait for dependent runs, and when they fail, the right people hear about it. The playback button on graphs got a major upgrade, and API users can now use refresh tokens.</p><p><a href="https://flexmeasures.readthedocs.io/latest/changelog.html#v1-2-0-december-18-2026">See the changelog</a> for a complete list of improvements. Here, we cannot talk about everything that happened. We focus on reporting and scheduling made easy, and on what grew under the automations hood.
-Honorable mentions:</p><ol>
+                <p>Version v1.2.0 of FlexMeasures has 95 PRs and one overarching theme: making power-user features easy to use.</p><p>Five features stand out</p><ol>
+<li>Reports start from templates in the UI instead of empty config files</li>
+<li>Schedules can be run from a dialogue that assembles everything for you</li>
+<li>Automations have become more usable: they can be inspected better in the UI, they wait for dependent runs, and when they fail, the right people hear about it.</li>
+<li>The playback button on graphs got a major upgrade</li>
+<li>API users can now use refresh tokens.</li>
+</ol>
+<p><a href="https://flexmeasures.readthedocs.io/latest/changelog.html#v1-2-0-december-18-2026">See the changelog</a> for a complete list of improvements. Here, we cannot talk about everything that happened. We focus on reporting and scheduling made easy, and on what grew under the automations hood.</p><p>Honorable mentions:</p><ul>
 <li>Which devices give way when not all state-of-charge constraints can be met: set a priority per device and a breach price per priority. For instance, an unavoidable charging shortfall lands on one EV instead of being spread over the fleet (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2898">PR #2898</a>)</li>
 <li>Draft sensor values (e.g. a day of SoC limits) right over the chart, preview them, repeat them daily or on workdays, then save (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2712">PR #2712</a>, <a href="https://github.com/FlexMeasures/flexmeasures/pull/2707">PR #2707</a>)</li>
 <li>Re-run failed jobs from the status page, and filter jobs by type (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2880">PR #2880</a>, <a href="https://github.com/FlexMeasures/flexmeasures/pull/2879">PR #2879</a>)</li>
@@ -40,7 +45,7 @@ Honorable mentions:</p><ol>
 <li>pandas 3 support, and Python 3.13/3.14 (3.10 is no longer supported!) (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2955">PR #2955</a>, <a href="https://github.com/FlexMeasures/flexmeasures/pull/2962">PR #2962</a>)</li>
 <li>Performance: faster schedule preparation on sites with many devices (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2516">PR #2516</a>)</li>
 <li>Last, not least: we fixed several security advisories - thanks to all reporters!</li>
-</ol>
+</ul>
 <h2 id="report-templates">Report templates</h2>
 <p>Writing a report meant writing reporter configuration from nothing: the step that stops people from writing reports at all. v1.2 ships nine prepared report templates, complete except for your sensors (<a href="https://github.com/FlexMeasures/flexmeasures/pull/2300">PR #2300</a>):</p><ul>
 <li>energy costs over the reporting window, from a power or energy sensor and a price sensor</li>
